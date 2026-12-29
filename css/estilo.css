@@ -145,7 +145,7 @@ h3 { font: var(--f-sub) var(--familia); font-stretch: 112%; }
 .local { min-height: 800px; display: grid; align-items: end; padding-block: var(--e12) var(--e8); background: var(--azul-forte); }
 .local .fundo { object-position: 50% 60%; }
 .local .camadas { width: min(496px, 100% - 32px); }
-.cartao-local { padding: var(--e6); }
+.cartao-local { padding: var(--e6); background: linear-gradient(145deg, rgb(66 12 96 / .66), rgb(31 0 48 / .74)); }
 .cartao-local h2 { font: 700 32px/40px var(--familia); font-stretch: 112%; }
 address { font: var(--f-guia) var(--familia); margin: var(--e2) 0 var(--e3); }
 table { width: 100%; border-collapse: collapse; margin-bottom: var(--e4); }
