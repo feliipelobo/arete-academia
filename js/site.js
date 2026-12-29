@@ -31,9 +31,10 @@ function atualizarSituacao() {
   if (!horario) return; // domingo a confirmar: mantém o texto padrão do HTML
   const [abre, fecha] = horario;
   const aberta = minutos >= abre && minutos < fecha;
-  const situacao = document.getElementById('situacao');
-  situacao.dataset.aberta = aberta ? 'sim' : 'nao';
-  situacao.textContent = aberta ? 'Aberta agora' : 'Fechada agora';
+  for (const el of document.querySelectorAll('[data-situacao]')) {
+    el.dataset.aberta = aberta ? 'sim' : 'nao';
+    el.textContent = aberta ? 'Aberta agora' : 'Fechada agora';
+  }
   let texto = `até as ${formatar(fecha)}`;
   if (!aberta) {
     if (minutos < abre) texto = `Abre às ${formatar(abre)}`;
@@ -44,18 +45,39 @@ function atualizarSituacao() {
       texto = `Abre ${d === 1 ? 'amanhã' : 'segunda'} às ${formatar(HORARIOS[proximo][0])}`;
     }
   }
-  document.getElementById('hora').textContent = texto;
+  for (const el of document.querySelectorAll('[data-hora]')) el.textContent = texto;
 }
 atualizarSituacao();
 setInterval(atualizarSituacao, 60000);
 
-const barra = document.querySelector('.topo-barra');
+// Barra fixa: transparente sobre a capa, vidro escuro depois de rolar.
+const topo = document.querySelector('.topo');
 const botao = document.querySelector('.menu-botao');
+const aoRolar = () => topo.classList.toggle('rolou', scrollY > 24);
+addEventListener('scroll', aoRolar, { passive: true });
+aoRolar();
+
+// Destaca no menu a seção que está no meio da tela.
+const links = [...document.querySelectorAll('.menu > a')];
+const observador = new IntersectionObserver((entradas) => {
+  for (const { isIntersecting, target } of entradas) {
+    const link = links.find((l) => l.hash === `#${target.id}`);
+    if (isIntersecting) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+}, { rootMargin: '-45% 0px -55%' });
+for (const link of links) observador.observe(document.querySelector(link.hash));
+
 function abrirMenu(aberto) {
-  barra.classList.toggle('menu-aberto', aberto);
+  topo.classList.toggle('aberto', aberto);
+  document.body.classList.toggle('travado', aberto);
+  for (const el of document.querySelectorAll('main, footer')) el.inert = aberto;
   botao.setAttribute('aria-expanded', aberto);
-  botao.textContent = aberto ? 'Fechar' : 'Menu';
+  botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
 }
-botao.addEventListener('click', () => abrirMenu(!barra.classList.contains('menu-aberto')));
+botao.addEventListener('click', () => abrirMenu(!topo.classList.contains('aberto')));
 document.getElementById('menu').addEventListener('click', (e) => { if (e.target.closest('a')) abrirMenu(false); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') abrirMenu(false); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && topo.classList.contains('aberto')) { abrirMenu(false); botao.focus(); }
+});
+matchMedia('(min-width: 1101px)').addEventListener('change', () => abrirMenu(false));

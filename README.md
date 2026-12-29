@@ -10,6 +10,6 @@ HTML, CSS e JavaScript puros, sem build: abra o `index.html` ou publique a pasta
 ## Antes de publicar oficialmente
 
 - Preencher nomes, benefícios e valores dos planos (hoje são exemplos)
-- Confirmar horário de domingo e feriados, endereço e telefone
-- Confirmar autorização de uso das fotos e, se possível, trocar por originais em alta
+- Confirmar horário de domingo e feriados, número da rua (127 ou 62) e horários das aulas
+- Confirmar autorização de uso das fotos (inclusive das pessoas que aparecem) e pedir os originais, com a fachada atual
 - Remover `<meta name="robots" content="noindex">` e a linha de prévia no rodapé

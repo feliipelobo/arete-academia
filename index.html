@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Areté Academia | São Francisco do Sul</title>
-<meta name="description" content="Musculação, cardio e treino funcional de frente para a Baía da Babitonga, no Centro de São Francisco do Sul.">
+<meta name="description" content="Musculação, funcional, dança e cardio de frente para a Baía da Babitonga, no Centro de São Francisco do Sul.">
 <!-- Prévia: remover o noindex quando o site for aprovado e publicado oficialmente -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#32004a">
@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://feliipelobo.github.io/arete-academia/assets/img/compartilhar.jpg">
 <link rel="icon" href="assets/img/icone.png">
 <link rel="apple-touch-icon" href="assets/img/icone.png">
-<link rel="preload" as="image" href="assets/img/salao.webp">
+<link rel="preload" as="image" href="assets/img/equipe.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
@@ -25,24 +25,28 @@
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo">
-  <div class="topo-barra vidro">
+  <div class="topo-barra">
     <a class="marca" href="#inicio" aria-label="Areté Academia, início"><img src="assets/img/logo.webp" width="480" height="340" alt="Areté Academia"></a>
-    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav id="menu" aria-label="Principal">
+    <nav class="menu" id="menu" aria-label="Principal">
       <a href="#treinos">Treinos</a>
       <a href="#acompanhamento">Acompanhamento</a>
       <a href="#estrutura">Estrutura</a>
       <a href="#planos">Planos</a>
       <a href="#local">Onde fica</a>
+      <div class="menu-rodape">
+        <p><strong data-situacao>Segunda a sexta</strong><br><span data-hora>5h30 às 22h</span></p>
+        <a class="botao" data-zap="Olá! Vim pelo site e quero conhecer a academia." href="https://wa.me/5547992601304">Agendar uma visita</a>
+      </div>
     </nav>
-    <a class="botao botao-menor" data-zap="Olá! Vim pelo site e gostaria de mais informações." href="https://wa.me/5547992601304">WhatsApp</a>
+    <a class="botao botao-topo" data-zap="Olá! Vim pelo site e gostaria de mais informações." href="https://wa.me/5547992601304" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>WhatsApp</span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i></button>
   </div>
 </header>
 
 <main id="conteudo">
 
 <section class="capa" id="inicio">
-  <img class="fundo" src="assets/img/salao.webp" width="1200" height="674" alt="Salão de musculação da Areté, com bancos, halteres e janelas em arco ao fundo" fetchpriority="high">
+  <img class="fundo" src="assets/img/equipe.webp" width="1440" height="645" alt="Equipe da Areté de camiseta roxa no salão de musculação" fetchpriority="high">
   <div class="capa-conteudo largura">
     <div class="capa-texto">
       <h1>Treine de frente para a Baía da Babitonga</h1>
@@ -56,8 +60,8 @@
       <i class="placa placa-2" aria-hidden="true"></i>
       <i class="placa placa-1" aria-hidden="true"></i>
       <div class="vidro cartao-capa">
-        <p class="situacao" id="situacao">Segunda a sexta</p>
-        <p class="hora" id="hora">5h30 às 22h</p>
+        <p class="situacao" data-situacao>Segunda a sexta</p>
+        <p class="hora" data-hora>5h30 às 22h</p>
         <hr>
         <p class="nota"><strong>4,93</strong> <span>de 5 no Wellhub,<br>em 513 avaliações</span></p>
       </div>
@@ -68,24 +72,28 @@
 <section class="treinos" id="treinos" aria-labelledby="t-treinos">
   <div class="largura cabeca">
     <h2 id="t-treinos">Do primeiro treino ao mais pesado</h2>
-    <p>Quatro ambientes para montar a sua rotina, da máquina guiada ao agachamento livre.</p>
+    <p>Treine por conta própria, com instrutor ou em turma. Tem aula para dançar e para suar cedo.</p>
   </div>
   <div class="mosaico">
+    <figure class="alta">
+      <img src="assets/img/halteres.webp" width="800" height="1330" loading="lazy" alt="Mulher sorrindo durante treino com halteres">
+      <figcaption class="vidro"><h3>Musculação</h3><p>Máquinas, polias e bancos, com instrutor para ensinar cada aparelho.</p></figcaption>
+    </figure>
     <figure>
-      <img src="assets/img/salao-bancos.webp" width="1024" height="575" loading="lazy" alt="Bancos de musculação em frente ao espelho iluminado">
-      <figcaption class="vidro"><h3>Musculação</h3><p>Máquinas, polias e bancos para todos os grupos musculares.</p></figcaption>
+      <img src="assets/img/danca.webp" width="1020" height="1040" loading="lazy" alt="Professor no palco conduz a turma de dança">
+      <figcaption class="vidro"><h3>Samba Dance</h3><p>Quarta às 19h30 e sexta às 18h.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/img/turma-funcional.webp" width="1320" height="1120" loading="lazy" alt="Turma em aula de treino funcional">
+      <figcaption class="vidro"><h3>Funcional</h3><p>Turma das 7h, terça, quarta e sexta.</p></figcaption>
     </figure>
     <figure>
       <img src="assets/img/peso-livre.webp" width="980" height="561" loading="lazy" alt="Área de peso livre com barras, halteres e anilhas">
-      <figcaption class="vidro"><h3>Peso livre</h3><p>Barras, halteres e anilhas para força e fisiculturismo.</p></figcaption>
+      <figcaption class="vidro"><h3>Peso livre</h3><p>Barras, halteres e anilhas para força.</p></figcaption>
     </figure>
     <figure>
-      <img src="assets/img/cardio-janelas.webp" width="1024" height="768" loading="lazy" alt="Esteiras alinhadas diante das janelas em arco">
-      <figcaption class="vidro"><h3>Cardio</h3><p>Esteiras, escada e bicicleta junto às janelas.</p></figcaption>
-    </figure>
-    <figure>
-      <img src="assets/img/funcional.webp" width="1024" height="768" loading="lazy" alt="Área funcional com escada de agilidade, cones e bosu, aberta para o jardim">
-      <figcaption class="vidro"><h3>Funcional e core</h3><p>Espaço aberto para o jardim, para agilidade e estabilidade.</p></figcaption>
+      <img src="assets/img/esteiras.webp" width="980" height="551" loading="lazy" alt="Fileira de esteiras junto às janelas">
+      <figcaption class="vidro"><h3>Cardio</h3><p>Esteiras, escada e bicicleta.</p></figcaption>
     </figure>
   </div>
 </section>
@@ -120,7 +128,7 @@
     <div class="colunas">
       <div><h3>Para se arrumar</h3><ul><li>Vestiário</li><li>Chuveiro</li><li>Armários</li><li>Secador de cabelo</li></ul></div>
       <div><h3>Para treinar bem</h3><ul><li>Ar-condicionado</li><li>Bebedouro</li><li>Wi-Fi</li></ul></div>
-      <div><h3>Para chegar fácil</h3><ul><li>Estacionamento</li><li>Bicicletário</li><li>Vaga acessível</li><li>Acesso para cadeira de rodas</li></ul></div>
+      <div><h3>Para chegar fácil</h3><ul><li>Estacionamento exclusivo</li><li>Bicicletário</li><li>Vaga acessível</li><li>Acesso para cadeira de rodas</li></ul></div>
     </div>
   </div>
 </section>
@@ -169,14 +177,15 @@
 </section>
 
 <section class="local" id="local" aria-labelledby="t-local">
-  <img class="fundo" src="assets/img/fachada.webp" width="1024" height="768" loading="lazy" alt="Fachada azul da Areté, com a baía refletida nas portas de vidro">
+  <img class="fundo" src="assets/img/cardio-janelas.webp" width="1024" height="768" loading="lazy" alt="Esteiras alinhadas diante das janelas em arco">
   <div class="largura">
     <div class="camadas">
       <i class="placa placa-2" aria-hidden="true"></i>
       <i class="placa placa-1" aria-hidden="true"></i>
       <div class="vidro cartao-local">
-        <h2 id="t-local">A casa azul em frente ao mar</h2>
+        <h2 id="t-local">Em frente à baía, no Centro histórico</h2>
         <address>Rua Babitonga, 127, Centro<br>São Francisco do Sul, SC<br>89240-000</address>
+        <p class="vaga">Estacionamento exclusivo para clientes em frente ao Restaurante Portela.</p>
         <table>
           <caption class="oculto">Horário de funcionamento</caption>
           <tr><th scope="row">Segunda a sexta</th><td>5h30 às 22h</td></tr>
