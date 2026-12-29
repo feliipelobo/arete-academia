@@ -153,8 +153,9 @@ th, td { padding: 12px 0 11px; border-top: 1px solid rgb(255 255 255 / .22); tex
 td { text-align: right; font-weight: 700; }
 .cartao-local .botao { flex: 1 1 176px; padding-inline: 16px; white-space: nowrap; }
 
-footer { background: var(--roxo); color: #fff; padding-block: var(--e8); }
+footer { background: var(--roxo); color: #fff; padding-block: var(--e8) var(--e3); }
 .rodape { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 320px); gap: var(--e6); align-items: center; }
+.credito { grid-column: 1 / -1; padding-top: var(--e3); border-top: 1px solid rgb(255 255 255 / .22); text-align: center; }
 .rodape img { width: 136px; }
 .rodape nav { display: flex; flex-wrap: wrap; gap: 8px var(--e4); }
 .rodape nav a { padding-block: 8px; }
